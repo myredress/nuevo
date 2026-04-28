@@ -763,6 +763,20 @@ footer {
   .pw-grid { grid-template-columns:1fr; }
 }
 </style>
+
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function()
+{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '473053512020235');
+fbq('track', 'PageView');
+</script>
+
+
+
 </head>
 <body>
 
@@ -1891,6 +1905,7 @@ const Qs=[
 let qIdx=-1, answers={}, uName='', uHeight='';
 
 function startQ(){
+
   uName=document.getElementById('uName').value.trim()||t('Tú','You');
   uHeight=document.getElementById('uHeight').value.trim();
   qIdx=0; goTo('question'); renderQ(); setPct(12);
@@ -2488,7 +2503,9 @@ function parseResultToken(token){
 function sendToZoho(email, name, resultUrl){
   // ZOHO CAMPAIGNS — Web Signup Form API
   // Reemplaza TU_FORM_ID y TU_ZOHO_ACCOUNT con tus datos reales de Zoho
-  const ZOHO_FORM_URL = 'https://forms.zohopublic.com/TU_ACCOUNT/form/TU_FORM/formperma/TU_KEY/htmlRecords/submit';
+  // 20-04-2026 original const ZOHO_FORM_URL = 'https://forms.zohopublic.com/TU_ACCOUNT/form/TU_FORM/formperma/TU_KEY/htmlRecords/submit';
+
+  const ZOHO_FORM_URL = 'https://forms.zohopublic.eu/redress1/form/Formulario/formperma/iTissy3co5Nrg7gEN0JEjxX_AWutsn2JPUc0x80VO5M/htmlRecords/submit';
 
   const formData = new FormData();
   formData.append('Email', email);
@@ -2604,8 +2621,11 @@ function unlockResult(){
 
   // PRODUCCIÓN — descomenta esta línea y pon tu link de Square:
   // window.location.href = 'https://checkout.square.site/TU_LINK'
-  //   + '?ref=' + encodeURIComponent(uName)
-  //   + '&return_url=' + encodeURIComponent(returnUrl);
+  
+  // PRODUCCIÓN square index.html
+  window.location.href = 'https://square.link/u/dJiHh0f1'
+     + '?ref=' + encodeURIComponent(uName)
+     + '&return_url=' + encodeURIComponent(returnUrl);
 
   // DEMO: mostrar resultado directamente
   buildFullResult();
@@ -2615,6 +2635,8 @@ function unlockResult(){
 // BUILD FULL RESULT
 // ════════════════════════════════════════
 function buildFullResult(){
+
+
   const {S,variant,varLabel,sec,secLabel}=window._d;
   const d=DB[S];
   const l=lang;
